@@ -1,0 +1,40 @@
+{% extends "tickets/base.html" %}
+{% block title %}{{ draw.round_no }}회차 당첨자{% endblock %}
+{% block content %}
+<h1>{{ draw.round_no }}회차 당첨자</h1>
+<p class="muted">당첨번호: <b>{{ draw.numbers }}</b> / 보너스: <b>{{ draw.bonus }}</b></p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>등수</th>
+      <th>번호</th>
+      <th>구매자</th>
+      <th>구매일</th>
+      <th>일치개수</th>
+      <th>보너스</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td class="rank-{{ r.rank }}">{{ r.rank }}등</td>
+      <td>{{ r.ticket.numbers }}</td>
+      <td>@{{ r.ticket.user.username }}</td>
+      <td>{{ r.ticket.created_at|date:"Y-m-d H:i" }}</td>
+      <td>{{ r.match_count }}</td>
+      <td>{% if r.has_bonus %}✔{% else %}-{% endif %}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6" class="muted">당첨자가 없습니다.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p style="margin-top:12px">
+  <a class="btn" href="{% url 'admin_console:overview' %}">판매 실적</a>
+  <a class="btn" href="{% url 'admin_console:draw' %}">추첨하기</a>
+</p>
+{% endblock %}
+
+

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}로또 서비스{% endblock %}</title>
+  <style>
+    :root{--bg:#0f172a;--panel:#111827;--text:#e5e7eb;--muted:#9ca3af;--accent:#22d3ee;--accent2:#a78bfa;--danger:#ef4444;}
+    *{box-sizing:border-box} html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b1023,#0a0f20);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{opacity:.9}
+    .container{max-width:980px;margin:28px auto;padding:0 16px}
+    .card{background:rgba(17,24,39,.6);backdrop-filter:saturate(160%) blur(6px);border:1px solid rgba(255,255,255,.08);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+    .nav{display:flex;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .brand{font-weight:700;letter-spacing:.2px;color:#fff}
+    .spacer{flex:1}
+    .btn{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2))}
+    .btn.danger{background:linear-gradient(135deg,#f97316,var(--danger))}
+    .content{padding:18px}
+    .grid{display:grid;gap:14px}
+    .table{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden}
+    .table th,.table td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .table th{color:#c7d2fe;text-align:left;background:rgba(255,255,255,.04)}
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}
+    form .row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+    input[type="number"], input[type="text"], input[type="email"]{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff}
+    .radio{display:flex;gap:14px;margin:6px 0 12px}
+    .hint{font-size:12px;color:var(--muted)}
+    .ok{color:#34d399}
+    .rank-0{color:#94a3b8}
+    .rank-1{color:#fbbf24;font-weight:700}
+    .rank-2{color:#a3e635;font-weight:700}
+    .rank-3{color:#2dd4bf}
+    .rank-4{color:#60a5fa}
+    .rank-5{color:#c084fc}
+    .footer{padding:16px;color:var(--muted);text-align:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="nav">
+        <div class="brand">🎯 DKU Lotto</div>
+        <a href="/tickets/new">구매</a>
+        <a href="/tickets/mine">내 티켓</a>
+        <a href="/admin/console/overview">관리자</a>
+
+        <div class="spacer"></div>
+
+        {% if request.user.is_authenticated %}
+          <span class="pill muted">@{{ request.user.username }}</span>
+          <form method="post" action="/accounts/logout/" style="display:inline;">
+            {% csrf_token %}
+            <button class="btn" type="submit">로그아웃</button>
+          </form>
+        {% else %}
+          <a class="btn" href="/accounts/login/">로그인</a>
+          <a class="btn" href="/accounts/signup/">회원가입</a>
+        {% endif %}
+
+        <span class="pill muted">DEBUG: {{ DEBUG|default:'ON' }}</span>
+      </div>
+
+      <div class="content">
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+    <div class="footer">© {{ now|date:"Y" }} DKU Lotto</div>
+  </div>
+</body>
+</html>

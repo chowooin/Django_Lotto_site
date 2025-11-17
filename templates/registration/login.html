@@ -1,0 +1,10 @@
+{% extends "tickets/base.html" %}
+{% block title %}로그인{% endblock %}
+{% block content %}
+<h1>로그인</h1>
+<form method="post" class="grid">{% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn primary" type="submit">로그인</button>
+  <p class="muted">계정이 없나요? <a href="/accounts/signup/">회원가입</a></p>
+</form>
+{% endblock %}

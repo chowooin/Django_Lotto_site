@@ -1,0 +1,25 @@
+{% extends "tickets/base.html" %}
+{% block title %}판매 실적{% endblock %}
+{% block content %}
+<h1>판매 실적</h1>
+<table class="table">
+  <thead>
+    <tr><th>회차</th><th>티켓 수</th><th>매출(원)</th></tr>
+  </thead>
+  <tbody>
+    {% for s in stats %}
+    <tr>
+      <td><a href="{% url 'admin_console:winners' s.round_no %}">{{ s.round_no }}</a></td>
+      <td>{{ s.count }}</td>
+      <td>{{ s.total|default:0 }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3" class="muted">데이터 없음</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p style="margin-top:12px">
+  <a class="btn" href="{% url 'admin_console:draw' %}">추첨하기</a>
+</p>
+{% endblock %}

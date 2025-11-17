@@ -1,0 +1,134 @@
+{% extends "tickets/base.html" %}
+{% block title %}회차 추첨{% endblock %}
+{% block content %}
+<h1>회차 추첨</h1>
+
+<form method="post">{% csrf_token %}
+  <div class="grid">
+    <label>회차</label>
+    <input name="round_no" type="number" min="1" required>
+
+    <div class="radio">
+      <label><input type="radio" name="mode" value="manual" checked> 수동</label>
+      <label><input type="radio" name="mode" value="auto"> 자동</label>
+    </div>
+
+    <div class="manual-area">
+        <div class="hint">수동 선택 시: 쉼표로 6개 (예: 1,4,9,17,33,41)</div>
+        <div class="manual-row">
+            <input class="input-dark" name="numbers" placeholder="1,2,3,4,5,6"
+            inputmode="numeric" autocomplete="off" spellcheck="false">
+        <div class="micro-actions">
+                <button type="button" class="btn micro" id="btn-clear">지우기</button>
+                <button type="button" class="btn micro" id="btn-shuffle">랜덤채우기</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div>
+      <label>보너스</label>
+      <input name="bonus" type="number" min="1" max="45" value="7">
+    </div>
+
+    <div>
+      <button class="btn primary" type="submit">저장</button>
+      <a class="btn" href="{% url 'admin_console:overview' %}">실적 보기</a>
+    </div>
+  </div>
+</form>
+
+<script>
+  const manual = document.querySelector('input[name="mode"][value="manual"]');
+  const auto = document.querySelector('input[name="mode"][value="auto"]');
+  const nums = document.querySelector('input[name="numbers"]');
+  const bonus = document.querySelector('input[name="bonus"]');
+  function toggle() {
+    const m = manual.checked;
+    if (nums) { nums.disabled = !m; nums.style.opacity = m ? 1 : .5; }
+    if (bonus) { bonus.disabled = !m; bonus.style.opacity = m ? 1 : .5; }
+  }
+  manual?.addEventListener('change', toggle);
+  auto?.addEventListener('change', toggle);
+  toggle();
+</script>
+
+<style>
+  .manual-area { margin-top: 4px; }
+  .manual-row { display: flex; gap: 8px; align-items: center; }
+  .input-dark{
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.06);
+    color: #fff;
+    outline: none;
+    transition: box-shadow .15s ease, border-color .15s ease;
+  }
+  .input-dark::placeholder{ color: rgba(229,231,235,.45); }
+  .input-dark:focus{
+    border-color: rgba(34,211,238,.6);
+    box-shadow: 0 0 0 3px rgba(34,211,238,.25);
+  }
+  /* Safari/Chrome 자동완성 흰 배경 방지 */
+  input.input-dark:-webkit-autofill{
+    -webkit-box-shadow: 0 0 0px 1000px rgba(255,255,255,.06) inset !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+  .btn.micro{
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.06);
+    color: #fff;
+  }
+  .btn.micro:hover{ opacity: .9; }
+  .btn.micro:disabled{ opacity: .5; cursor: not-allowed; }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const manual = document.querySelector('input[name="mode"][value="manual"]');
+    const auto   = document.querySelector('input[name="mode"][value="auto"]');
+    const nums   = document.querySelector('input[name="numbers"]');
+    const bonus  = document.querySelector('input[name="bonus"]');
+    const btnClear   = document.getElementById('btn-clear');
+    const btnShuffle = document.getElementById('btn-shuffle');
+
+    function toggle() {
+      const m = manual?.checked;
+      if (nums)  { nums.disabled  = !m; nums.style.opacity  = m ? 1 : .5; }
+      if (bonus) { bonus.disabled = !m; bonus.style.opacity = m ? 1 : .5; }
+      if (btnClear)   btnClear.disabled   = !m;
+      if (btnShuffle) btnShuffle.disabled = !m;
+    }
+
+    function randomSix() {
+      const set = new Set();
+      while (set.size < 6) set.add(Math.floor(Math.random()*45) + 1);
+      return [...set].sort((a,b)=>a-b);
+    }
+
+    function fillRandom() {
+      if (!nums) return;
+      nums.value = randomSix().join(',');
+    }
+
+    function clearInput() {
+      if (!nums) return;
+      nums.value = '';
+      nums.focus();
+    }
+
+    manual?.addEventListener('change', toggle);
+    auto  ?.addEventListener('change', toggle);
+    btnClear  ?.addEventListener('click', clearInput);
+    btnShuffle?.addEventListener('click', fillRandom);
+
+    toggle();
+  });
+</script>
+
+{% endblock %}

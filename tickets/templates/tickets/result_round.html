@@ -1,0 +1,24 @@
+{% extends "tickets/base.html" %}
+{% block title %}당첨 확인{% endblock %}
+{% block content %}
+<h1>{{ draw.round_no }}회차 당첨 결과</h1>
+<p>당첨번호: <b>{{ draw.numbers }}</b> / 보너스: <b>{{ draw.bonus }}</b></p>
+
+<table class="table">
+  <thead>
+    <tr><th>내 번호</th><th>등수</th></tr>
+  </thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td>{{ r.ticket.numbers }}</td>
+      <td class="rank-{{ r.rank }}">
+        {% if r.rank == 0 %}낙첨{% else %}{{ r.rank }}등{% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="2" class="muted">해당 회차에 구매한 티켓이 없습니다.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
