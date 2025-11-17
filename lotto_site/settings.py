@@ -50,8 +50,12 @@ WSGI_APPLICATION = "lotto_site.wsgi.application"
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.getenv("POSTGRES_DB", "lotto_db"),
+        "USER": os.getenv("POSTGRES_USER", "lotto_user"),
+        "PASSWORD": os.getenv("POSTGRES_PASSWORD", "lotto_pass"),
+        "HOST": os.getenv("POSTGRES_HOST", "db"),
+        "PORT": os.getenv("POSTGRES_PORT", "5432"),
     }
 }
 
@@ -73,3 +77,4 @@ LOGIN_URL = "/accounts/login/"
 LOGIN_REDIRECT_URL = "/tickets/mine"
 LOGOUT_REDIRECT_URL = "/tickets/new"
 
+STATIC_ROOT = "/app/static"
